@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Copy Trading">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1014"/>
+      <stop offset="1" stop-color="#1a1a1f"/>
+    </linearGradient>
+    <linearGradient id="avatarA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5C00"/>
+      <stop offset="1" stop-color="#FF8A4C"/>
+    </linearGradient>
+    <linearGradient id="avatarB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF5C00"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg5)"/>
+
+  <!-- Left column: Leader panel -->
+  <g transform="translate(50, 60)">
+    <rect width="200" height="240" rx="14" fill="#111113" stroke="#2a2a30"/>
+
+    <!-- Avatar -->
+    <g transform="translate(30, 24)">
+      <circle cx="20" cy="20" r="22" fill="url(#avatarA)"/>
+      <text x="20" y="26" fill="white" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">M</text>
+    </g>
+
+    <!-- Name + badge -->
+    <text x="82" y="38" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">@maria_pro</text>
+    <g transform="translate(82, 46)">
+      <rect width="66" height="14" rx="4" fill="#FF5C00" fill-opacity="0.12" stroke="#FF5C00" stroke-opacity="0.3"/>
+      <text x="6" y="11" fill="#FF5C00" font-family="ui-monospace, monospace" font-size="9" font-weight="600">LEADER</text>
+    </g>
+
+    <!-- Stats -->
+    <g transform="translate(20, 92)" font-family="Inter, sans-serif">
+      <text fill="#6B6B70" font-size="9" letter-spacing="1">RETURN · 12M</text>
+      <text y="20" fill="#22C55E" font-family="ui-monospace, monospace" font-size="18" font-weight="700">+34.2%</text>
+    </g>
+    <g transform="translate(20, 148)" font-family="Inter, sans-serif">
+      <text fill="#6B6B70" font-size="9" letter-spacing="1">WIN RATE</text>
+      <text y="20" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="18" font-weight="700">68%</text>
+    </g>
+    <g transform="translate(20, 204)" font-family="Inter, sans-serif">
+      <text fill="#6B6B70" font-size="9" letter-spacing="1">FOLLOWERS</text>
+      <text y="20" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="18" font-weight="700">1,284</text>
+    </g>
+  </g>
+
+  <!-- Connecting arrow with trade cards flowing -->
+  <g>
+    <!-- Path arrows -->
+    <path d="M258,180 Q 320,140 386,180" stroke="#FF5C00" stroke-width="1.5" fill="none" stroke-dasharray="4,4" opacity="0.6" marker-end="url(#arrow)"/>
+    <path d="M258,180 Q 320,220 386,180" stroke="#FF5C00" stroke-width="1.5" fill="none" stroke-dasharray="4,4" opacity="0.6" marker-end="url(#arrow)"/>
+
+    <!-- Central mirror label -->
+    <g transform="translate(290, 172)">
+      <rect width="60" height="18" rx="9" fill="#111113" stroke="#FF5C00" stroke-opacity="0.5"/>
+      <text x="30" y="13" fill="#FF5C00" font-family="ui-monospace, monospace" font-size="9" font-weight="700" text-anchor="middle">MIRROR</text>
+    </g>
+  </g>
+
+  <!-- Right column: Follower + copied trades -->
+  <g transform="translate(390, 60)">
+    <rect width="200" height="240" rx="14" fill="#111113" stroke="#2a2a30"/>
+
+    <!-- Avatar -->
+    <g transform="translate(30, 24)">
+      <circle cx="20" cy="20" r="22" fill="url(#avatarB)"/>
+      <text x="20" y="26" fill="white" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">A</text>
+    </g>
+    <text x="82" y="38" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">@alex</text>
+    <g transform="translate(82, 46)">
+      <rect width="70" height="14" rx="4" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.3"/>
+      <text x="6" y="11" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9" font-weight="600">FOLLOWING</text>
+    </g>
+
+    <!-- Copied trade rows -->
+    <g transform="translate(16, 88)" font-family="Inter, sans-serif">
+      <!-- Row 1 -->
+      <g>
+        <rect width="168" height="42" rx="8" fill="#0A0A0B" stroke="#2a2a30"/>
+        <circle cx="16" cy="21" r="5" fill="#22C55E"/>
+        <text x="30" y="18" fill="#FFFFFF" font-size="11" font-weight="600">BUY · AAPL</text>
+        <text x="30" y="32" fill="#8B8B90" font-family="ui-monospace, monospace" font-size="9">10 @ $182.40</text>
+        <text x="140" y="26" fill="#22C55E" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">✓</text>
+      </g>
+      <!-- Row 2 -->
+      <g transform="translate(0, 52)">
+        <rect width="168" height="42" rx="8" fill="#0A0A0B" stroke="#2a2a30"/>
+        <circle cx="16" cy="21" r="5" fill="#22C55E"/>
+        <text x="30" y="18" fill="#FFFFFF" font-size="11" font-weight="600">BUY · NVDA</text>
+        <text x="30" y="32" fill="#8B8B90" font-family="ui-monospace, monospace" font-size="9">5 @ $920.15</text>
+        <text x="140" y="26" fill="#22C55E" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">✓</text>
+      </g>
+      <!-- Row 3 -->
+      <g transform="translate(0, 104)">
+        <rect width="168" height="42" rx="8" fill="#0A0A0B" stroke="#2a2a30"/>
+        <circle cx="16" cy="21" r="5" fill="#EF4444"/>
+        <text x="30" y="18" fill="#FFFFFF" font-size="11" font-weight="600">SELL · TSLA</text>
+        <text x="30" y="32" fill="#8B8B90" font-family="ui-monospace, monospace" font-size="9">8 @ $245.60</text>
+        <text x="140" y="26" fill="#22C55E" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">✓</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* Platform theme — matches frontend-ui/src/app/globals.css exactly */
+:root {
+  --bg-primary: #0A0A0B;
+  --bg-sidebar: #111113;
+  --bg-card: #111113;
+  --bg-card-inner: #0A0A0B;
+  --bg-muted: #1F1F23;
+  --bg-hover: #1A1A1D;
+  --bg-bar: #2A2A2E;
+
+  --accent-primary: #FF5C00;
+  --accent-secondary: #FF8A4C;
+  --accent-green: #22C55E;
+  --accent-red: #EF4444;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #8B8B90;
+  --text-muted: #6B6B70;
+  --text-dim: #4A4A4E;
+  --text-label: #666666;
+
+  --border-primary: #1F1F23;
+  --border-muted: #2A2A2E;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-inner: var(--bg-card-inner);
+  --color-bg-muted: var(--bg-muted);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-bar: var(--bg-bar);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-green: var(--accent-green);
+  --color-accent-red: var(--accent-red);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+
+  --color-border-primary: var(--border-primary);
+  --color-border-muted: var(--border-muted);
+}
+
+* {
+  border-color: var(--border-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Thin, subtle scrollbar everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-muted) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--border-muted);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* ------------------------------------------------------------------ */
+/* Aesthetic utilities                                                 */
+/* ------------------------------------------------------------------ */
+
+/* Grid background pattern — subtle, only visible in hero */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 92, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 92, 0, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* Radial glow — orange bloom behind hero content */
+.glow-orange {
+  background: radial-gradient(circle at center, rgba(255, 92, 0, 0.16) 0%, transparent 60%);
+}
+
+.glow-orange-sm {
+  background: radial-gradient(circle at center, rgba(255, 92, 0, 0.10) 0%, transparent 55%);
+}
+
+/* Gradient text — for hero headlines */
+.gradient-text {
+  background: linear-gradient(180deg, #ffffff 0%, #b8b8bd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-accent {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bordered glass card — used for feature cards, code blocks, etc. */
+.glass-card {
+  background: color-mix(in oklab, var(--bg-card) 70%, transparent);
+  border: 1px solid var(--border-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hoverable card lift */
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--accent-primary) 40%, var(--border-primary));
+  box-shadow: 0 8px 32px -12px rgba(255, 92, 0, 0.25);
+}
+
+/* Primary CTA */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: white;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px -4px rgba(255, 92, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgba(255, 92, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Secondary CTA */
+.btn-secondary {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-muted);
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-dim);
+}
+
+/* Ghost button */
+.btn-ghost {
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+.btn-ghost:hover { color: var(--text-primary); }
+
+/* Animated gradient border for the "spotlight" feature card */
+.spotlight-border {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 92, 0, 0.6), rgba(255, 138, 76, 0.2), rgba(255, 92, 0, 0.6));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Terminal / code snippet block */
+.code-block {
+  font-family: var(--font-mono);
+  background: var(--bg-card-inner);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.code-block .cmt { color: var(--text-dim); }
+.code-block .str { color: #7dd3fc; }
+.code-block .kw  { color: var(--accent-secondary); }
+.code-block .fn  { color: #a78bfa; }
+.code-block .num { color: var(--accent-green); }
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-muted), transparent);
+}
+
+/* Marquee-style provider strip (no animation, just visual density) */
+.provider-strip {
+  mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
