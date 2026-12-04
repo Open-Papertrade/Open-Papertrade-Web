@@ -1,4 +1,6 @@
-import { Check } from "lucide-react";
+"use client";
+
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import FeatureVideo from "./FeatureVideo";
 
 interface Showcase {
@@ -6,22 +8,29 @@ interface Showcase {
   title: string;
   body: string;
   bullets: string[];
-  video: { src: string; kind?: "video" | "gif"; alt: string };
+  video: { src: string; kind?: "video" | "gif"; alt: string; poster?: string };
   reverse: boolean;
 }
 
+// Each clip starts (#t=) on the frame its poster shows, then loops from the top.
+// Starts are picked where the recording fills the frame (no desktop wallpaper).
 const SHOWCASES: Showcase[] = [
   {
     eyebrow: "Filings Research",
-    title: "Ask any question about a company's filings.",
+    title: "Ask any question about a company’s filings.",
     body: "Paste an SEC filing URL, wait a minute, and you can ask questions in plain English. Every answer comes with citations that link straight back to sec.gov. Click one and see the exact passage the answer came from.",
     bullets: [
       "Ask in plain English, no query language required",
       "Every claim shows the source",
-      "Refuses honestly when it doesn't know",
+      "Refuses honestly when it doesn’t know",
       "Works on 10-K, 10-Q, and 8-K filings",
     ],
-    video: { src: "/videos/filings-research.mp4", kind: "video", alt: "Filings Research walkthrough" },
+    video: {
+      src: "/videos/filings-research.mp4#t=22.6",
+      kind: "video",
+      alt: "Filings Research walkthrough",
+      poster: "/posters/filings-research.webp",
+    },
     reverse: false,
   },
   {
@@ -34,20 +43,30 @@ const SHOWCASES: Showcase[] = [
       "Portfolio, watchlist, and price alerts",
       "Multi-currency support",
     ],
-    video: { src: "/videos/paper-trading.mp4", kind: "video", alt: "Paper Trading walkthrough" },
+    video: {
+      src: "/videos/paper-trading.mp4#t=41.6",
+      kind: "video",
+      alt: "Paper Trading walkthrough",
+      poster: "/posters/paper-trading.webp",
+    },
     reverse: true,
   },
   {
     eyebrow: "AI Coach",
     title: "An AI that reads your trades and tells you the truth.",
-    body: "The AI Coach studies your actual trading history and flags patterns: revenge trades, overconfidence after wins, holding losers too long. Then it gives you specific, personalized tips based on what you're doing.",
+    body: "The AI Coach studies your actual trading history and flags patterns: revenge trades, overconfidence after wins, holding losers too long. Then it gives you specific, personalized tips based on what you’re doing.",
     bullets: [
       "Behavior score across multiple axes",
       "Detects patterns in your history",
       "Interactive chat about your positions",
-      "Refuses when it doesn't have enough data",
+      "Refuses when it doesn’t have enough data",
     ],
-    video: { src: "/videos/ai-coach.gif", kind: "gif", alt: "AI Coach walkthrough" },
+    video: {
+      src: "/videos/ai-coach.mp4#t=5",
+      kind: "video",
+      alt: "AI Coach walkthrough",
+      poster: "/posters/ai-coach.webp",
+    },
     reverse: false,
   },
   {
@@ -60,65 +79,85 @@ const SHOWCASES: Showcase[] = [
       "Full performance metrics + trade log",
       "Save and iterate on strategies",
     ],
-    video: { src: "/videos/backtesting.mp4", kind: "video", alt: "Backtesting walkthrough" },
+    video: {
+      src: "/videos/backtesting.mp4#t=45.5",
+      kind: "video",
+      alt: "Backtesting walkthrough",
+      poster: "/posters/backtesting.webp",
+    },
     reverse: true,
   },
 ];
 
 export default function FeatureShowcase() {
-  return (
-    <section id="showcase" className="relative py-24 border-t border-[var(--border-primary)]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-muted)] bg-[var(--bg-card)]/50 text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)]">
-            Take a closer look
-          </div>
-          <h2 className="mt-6 font-serif text-4xl md:text-5xl tracking-[-0.02em] gradient-text">
-            The four features you'll <span className="gradient-text-accent italic">actually use.</span>
-          </h2>
-        </div>
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const panels = useRef<(HTMLElement | null)[]>([]);
 
-        <div className="space-y-32">
-          {SHOWCASES.map((s) => (
-            <div
-              key={s.title}
-              className={`grid lg:grid-cols-2 gap-12 items-center ${
-                s.reverse ? "lg:[&>*:first-child]:order-2" : ""
-              }`}
-            >
-              {/* Text side */}
-              <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-primary)] mb-4">
-                  {s.eyebrow}
-                </div>
-                <h3 className="font-serif text-3xl md:text-4xl tracking-[-0.02em] gradient-text">
-                  {s.title}
-                </h3>
-                <p className="mt-5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-                  {s.body}
-                </p>
-                <ul className="mt-6 space-y-3">
+  // The player is pinned beside the panels from 60rem up; below that each
+  // clip sits under its own text and plays on its own.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 60rem)");
+    const sync = () => setPinned(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // The panel crossing the middle of the screen chooses the clip.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset.index));
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    panels.current.forEach((panel) => panel && io.observe(panel));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section id="showcase" className="showcase" aria-labelledby="showcase-title">
+      <div className="container">
+        <h2 id="showcase-title" className="showcase__title">
+          The four features you’ll actually use.
+        </h2>
+
+        <div id="how-it-works" className="run">
+          {SHOWCASES.map((s, i) => (
+            <Fragment key={s.title}>
+              <article
+                ref={(el) => {
+                  panels.current[i] = el;
+                }}
+                data-index={i}
+                className={`run__panel${i === active ? " is-active" : ""}`}
+                style={{ "--row": i + 1 } as CSSProperties}
+              >
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                <ul className="run__list">
                   {s.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-3">
-                      <div className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] flex items-center justify-center">
-                        <Check size={12} strokeWidth={3} />
-                      </div>
-                      <span className="text-[14px] text-[var(--text-primary)]">{b}</span>
-                    </li>
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
-              </div>
+              </article>
 
-              {/* Video side */}
-              <div>
+              <div className={`run__media${i === active ? " is-active" : ""}`}>
                 <FeatureVideo
                   src={s.video.src}
                   kind={s.video.kind}
+                  poster={s.video.poster}
                   alt={s.video.alt}
-                  glow
+                  caption={s.eyebrow}
+                  active={pinned ? i === active : true}
                 />
               </div>
-            </div>
+            </Fragment>
           ))}
         </div>
       </div>

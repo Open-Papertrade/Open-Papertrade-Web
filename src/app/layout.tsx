@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import WaitlistModal from "@/components/WaitlistModal";
 
 export const metadata: Metadata = {
   title: "Open Papertrade · Applied-AI Trading Lab",
@@ -37,21 +36,23 @@ export const metadata: Metadata = {
   },
 };
 
+// Marks the document as scripted before first paint, so layouts that need
+// JavaScript (the pinned showcase, the video controls) never flash.
+const JS_FLAG = "document.documentElement.classList.add('js')";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Instrument+Serif&family=Inter:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body>
-        {children}
-        <WaitlistModal />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

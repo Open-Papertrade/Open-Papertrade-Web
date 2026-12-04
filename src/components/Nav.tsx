@@ -1,16 +1,23 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Github, ArrowUpRight } from "lucide-react";
+import { Github } from "lucide-react";
 
+// Section links carry the home path so they work from /pricing too.
 const LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "See it in action", href: "#showcase" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Features", href: "/#features" },
+  { label: "See it in action", href: "/#showcase" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const onPricing = pathname === "/pricing";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -19,58 +26,59 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Old links to the waitlist dialog (#join-waitlist) now open the pricing page.
+  useEffect(() => {
+    if (window.location.hash === "#join-waitlist") router.replace("/pricing");
+  }, [router]);
+
+  // Once the hero's own waitlist button has scrolled under the bar, the bar's
+  // link takes over as the filled action, so every screen keeps one.
+  useEffect(() => {
+    const target = document.querySelector(".hero__actions");
+    if (!target) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: "-72px 0px 0px 0px" },
+    );
+    io.observe(target);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "backdrop-blur-xl bg-[var(--bg-primary)]/70 border-b border-[var(--border-primary)]"
-          : ""
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2 group">
-          <img
-            src="/logo.png"
-            alt="Open Papertrade"
-            width={32}
-            height={32}
-            className="shrink-0"
-          />
-          <div className="flex items-center gap-1 font-mono text-[13px] tracking-[1px]">
-            <span className="text-[var(--text-primary)]">OPEN</span>
-            <span className="text-[var(--accent-primary)] font-bold">PAPERTRADE</span>
-          </div>
-        </a>
+    <header className={`nav${scrolled ? " is-scrolled" : ""}`}>
+      <div className="container nav__bar">
+        <Link href="/" className="nav__brand" aria-label="Open Papertrade home">
+          <img src="/logo.png" alt="" width={28} height={28} className="nav__logo" />
+          <span className="wordmark" aria-hidden="true">
+            <span>OPEN</span>
+            <span className="wordmark__accent">PAPERTRADE</span>
+          </span>
+        </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
+        <div className="nav__menu">
+          <nav className="nav__links" aria-label="Sections">
+            {LINKS.map((link) => (
+              <a key={link.href} href={link.href} className="nav__link">
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <a
             href="https://github.com/Open-Papertrade/Open-Papertrade"
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors px-3 py-2 rounded-lg hover:bg-[var(--bg-hover)]"
+            className="nav__link"
           >
-            <Github size={14} />
-            <span>GitHub</span>
+            <Github size={16} aria-hidden="true" />
+            GitHub
           </a>
-          <a
-            href="#join-waitlist"
-            className="btn-primary flex items-center gap-1.5 text-[13px] px-4 py-2 rounded-lg"
+          <Link
+            href={onPricing ? "#plans" : "/pricing"}
+            aria-current={onPricing ? "page" : undefined}
+            className={`btn btn--sm ${pastHero ? "btn--primary" : "btn--quiet"}`}
           >
             Join waitlist
-            <ArrowUpRight size={14} />
-          </a>
+          </Link>
         </div>
       </div>
     </header>
