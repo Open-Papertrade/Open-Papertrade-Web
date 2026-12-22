@@ -21,6 +21,7 @@
 /* Hallmark · dismissed 77 · /pricing is the waitlist form itself (plan picker, details, summary), a single-job page rather than a landing page, so it carries one section */
 /* Hallmark · replaced final_draft.mp4 with launch.mp4 · the owner's 21-second launch film plays from its first frame under the hero; its poster is the film's carousel of app screens */
 /* Hallmark · recaptured the four showcase recordings, their posters and the six tile stills from the current app at 2x with sample accounts · the old Screen Studio clips showed the earlier UI on a desktop wallpaper with auto-zoom blur, a real account's details, and demo prices from 2024 */
+/* Hallmark · dropped copy-trade.mp4, leaderboard.mp4, ai-coach.gif and the six drawn tile mocks (features/<name>.svg) · nothing referenced them */
 /*! Hallmark (kept in the built CSS for the render check) · hero: Banner · posture: restrained · job: sign up */
 @import "tailwindcss";
 @import "./tokens.css";
