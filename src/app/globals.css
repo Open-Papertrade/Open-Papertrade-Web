@@ -19,6 +19,7 @@
 /* Hallmark · dropped #join-waitlist, onClick={close}, waitlist-title · the owner replaced the waitlist dialog with the /pricing page; old #join-waitlist links redirect there */
 /* Hallmark · reworded "Free, private, and yours forever." to "Private, open, and yours forever." · the owner added paid plans, so the free claim no longer holds */
 /* Hallmark · dismissed 77 · /pricing is the waitlist form itself (plan picker, details, summary), a single-job page rather than a landing page, so it carries one section */
+/* Hallmark · replaced final_draft.mp4 with launch.mp4 · the owner's 21-second launch film plays from its first frame under the hero; its poster is the film's carousel of app screens */
 /*! Hallmark (kept in the built CSS for the render check) · hero: Banner · posture: restrained · job: sign up */
 @import "tailwindcss";
 @import "./tokens.css";

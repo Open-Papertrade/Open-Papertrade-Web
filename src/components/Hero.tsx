@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <>
       {/* The film's poster is the first-screen picture; fetch it early (hoisted to <head>). */}
-      <link rel="preload" as="image" href="/posters/final-draft.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/posters/launch.webp" fetchPriority="high" />
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero__grid">
           <h1 id="hero-title" className="hero__title">
@@ -49,10 +49,11 @@ export default function Hero() {
 
       <section className="film" aria-label="Open Papertrade launch film">
         <div className="container">
+          {/* The 21-second launch film plays from its first frame; the poster is its carousel of app screens. */}
           <FeatureVideo
-            src="/videos/final_draft.mp4#t=18.4"
-            poster="/posters/final-draft.webp"
-            alt="See Open Papertrade in action"
+            src="/videos/launch.mp4"
+            poster="/posters/launch.webp"
+            alt="The Open Papertrade launch film: practice trading, test strategies, ask smarter questions"
             allowAudio
           />
         </div>
