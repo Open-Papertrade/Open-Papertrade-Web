@@ -10,7 +10,7 @@ const FAQS = [
   },
   {
     q: "What does it cost?",
-    a: "A monthly subscription is ₹1,800 a month. Self-hosted is ₹16,000, once, after a 14-day free trial, and you can add maintenance and customer support for ₹500 a month. The code stays open source under AGPL-3.0. The only other cost is an optional AI provider if you want the smart-answer features, and even that’s free if you use local models.",
+    a: "The cloud plan is $20 a month. Self-hosted is $99, once, after a 14-day free trial, and you can add maintenance and customer support for $4 a month. The code stays open source under AGPL-3.0. The only other cost is an optional AI provider if you want the smart-answer features, and even that’s free if you use local models.",
   },
   {
     q: "Do I need to sign up somewhere?",

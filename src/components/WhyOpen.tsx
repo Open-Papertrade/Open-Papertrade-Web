@@ -1,7 +1,7 @@
 const REASONS = [
   {
     title: "Pay once",
-    body: "Self-hosted is ₹16,000, once, after a 14-day free trial. No subscription required.",
+    body: "Self-hosted is $99, once, after a 14-day free trial. No subscription required.",
   },
   {
     title: "Your data stays with you",

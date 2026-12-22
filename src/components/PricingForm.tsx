@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { forwardRef, useEffect, useId, useRef, useState, type HTMLAttributes } from "react";
 import { AlertTriangle, Check, ChevronDown, Loader2 } from "lucide-react";
-import { PLANS, SUPPORT, findPlan, formatINR, planRows, type PlanId } from "@/lib/plans";
+import { PLANS, SUPPORT, findPlan, formatUSD, planRows, type PlanId } from "@/lib/plans";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type FieldName = "plan" | "full_name" | "email" | "phone" | "role" | "reason";
@@ -134,7 +134,7 @@ export default function PricingForm() {
               <span className="plan__mark" aria-hidden="true" />
               <span className="plan__name">{p.name}</span>
               <span className="plan__price">
-                <span className="plan__amount">{formatINR(p.priceINR)}</span>
+                <span className="plan__amount">{formatUSD(p.priceUSD)}</span>
                 <span className="plan__period">{p.billing}</span>
               </span>
               <span className="plan__blurb">{p.blurb}</span>
@@ -158,7 +158,7 @@ export default function PricingForm() {
             </span>
             <span className="addon__name">{SUPPORT.name}</span>
             <span className="plan__price">
-              <span className="addon__amount">+{formatINR(SUPPORT.priceINR)}</span>
+              <span className="addon__amount">+{formatUSD(SUPPORT.priceUSD)}</span>
               <span className="plan__period">{SUPPORT.billing}</span>
             </span>
             <span id="support-note" className="plan__blurb">
