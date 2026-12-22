@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Github } from "lucide-react";
 import FeatureVideo from "./FeatureVideo";
+import AndroidAppButton from "./AndroidAppButton";
 
 export default function Hero() {
   return (
@@ -27,6 +28,7 @@ export default function Hero() {
               <Link href="/pricing" className="btn btn--primary">
                 Join the waitlist
               </Link>
+              <AndroidAppButton />
               <a
                 href="https://github.com/Open-Papertrade/Open-Papertrade"
                 target="_blank"
