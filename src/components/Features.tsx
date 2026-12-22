@@ -13,9 +13,9 @@ interface Feature {
   highlighted?: boolean;
 }
 
-// Each image is a still cropped from the app's own screen recordings
-// (public/videos): the moment each tool does its job, with no pointer on it.
-// Rows pair by shape: 8 + 4, then 5 + 7, then 6 + 6.
+// Each image is a 2x screenshot of the current app, signed in as a sample
+// account whose trades use real market closes: the moment each tool does its
+// job, with no pointer on it. Rows pair by shape: 8 + 4, then 5 + 7, then 6 + 6.
 const FEATURES: Feature[] = [
   {
     slug: "filings-research",
@@ -23,9 +23,9 @@ const FEATURES: Feature[] = [
     description:
       "Ask questions about any SEC filing. Every answer shows you exactly where it came from, so you can click and verify.",
     image: "/features/filings-research.webp",
-    width: 952,
-    height: 444,
-    alt: "An answer about Apple’s 10-K risk factors with numbered citation markers, above the cited 10-K passage and its source link.",
+    width: 1800,
+    height: 984,
+    alt: "An answer about the risk factors in Apple’s 10-K, marked high confidence, with numbered citation markers above the first cited Risk Factors passage and its source link.",
     span: 8,
     highlighted: true,
   },
@@ -35,9 +35,9 @@ const FEATURES: Feature[] = [
     description:
       "Follow other traders on the platform and mirror their trades. Learn from what real people actually do.",
     image: "/features/copy-trading.webp",
-    width: 550,
-    height: 488,
-    alt: "The Mirror dialog for copying @leo-daytrade: their return, win rate and trades, and the funds to allocate.",
+    width: 882,
+    height: 948,
+    alt: "The Mirror dialog for copying @leo-daytrade: a 28.46% return and a 66.7% win rate over 9 trades, the funds to allocate from your buying power, and the trade delay.",
     span: 4,
     fill: true,
   },
@@ -47,9 +47,9 @@ const FEATURES: Feature[] = [
     description:
       "Trade with virtual money on real live markets. Practice risk-free, learn without losing anything.",
     image: "/features/paper-trading.webp",
-    width: 564,
-    height: 368,
-    alt: "A one-month candlestick chart on the Trade screen.",
+    width: 1300,
+    height: 1095,
+    alt: "The Trade screen for AAPL: the live quote and your 30 shares, a one-month candlestick chart, an order ticket for 12 shares, and your recent trades.",
     span: 5,
   },
   {
@@ -58,9 +58,9 @@ const FEATURES: Feature[] = [
     description:
       "Build a trading strategy, run it against years of historical data, and see how it would have performed.",
     image: "/features/backtesting.webp",
-    width: 944,
-    height: 434,
-    alt: "Backtest results for an RSI mean-reversion strategy: total return, win rate, Sharpe ratio, drawdown and the equity curve.",
+    width: 1700,
+    height: 1005,
+    alt: "Backtest results for the Triple EMA Trend template on META from 2022 to 2023: a 24.04% return, a Sharpe ratio of 1.28, a 7.1% maximum drawdown, 19.7 points ahead of buy and hold, and the equity curve.",
     span: 7,
   },
   {
@@ -69,9 +69,9 @@ const FEATURES: Feature[] = [
     description:
       "An AI that reads your actual trades and gives feedback on patterns, weaknesses, and personalized tips.",
     image: "/features/ai-coach.webp",
-    width: 886,
-    height: 430,
-    alt: "The AI Coach overview recommending “Learn to Take Profits” and “Reduce RELIANCE.NS Concentration”.",
+    width: 1500,
+    height: 688,
+    alt: "The AI Coach overview: 23 trades, a 55.6% win rate and a 5.49% return, two things you are doing well, and a B trading score drawn across five axes.",
     span: 6,
   },
   {
@@ -80,9 +80,9 @@ const FEATURES: Feature[] = [
     description:
       "Compete on returns, unlock achievements, add friends, compare portfolios side-by-side.",
     image: "/features/leaderboard.webp",
-    width: 958,
-    height: 448,
-    alt: "The leaderboard: your rank, level and return above the top three traders.",
+    width: 1500,
+    height: 686,
+    alt: "The leaderboard podium, with Leo Kowalski first, Maria Martinez second and you third, above the next three traders.",
     span: 6,
   },
 ];

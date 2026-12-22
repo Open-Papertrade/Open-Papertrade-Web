@@ -12,8 +12,9 @@ interface Showcase {
   reverse: boolean;
 }
 
-// Each clip starts (#t=) on the frame its poster shows, then loops from the top.
-// Starts are picked where the recording fills the frame (no desktop wallpaper).
+// Each clip is a short loop recorded from the current app at 2x with sample
+// accounts; its last half-second dissolves into its first. It starts (#t=) on
+// the frame its poster shows, then loops from the top.
 const SHOWCASES: Showcase[] = [
   {
     eyebrow: "Filings Research",
@@ -26,9 +27,9 @@ const SHOWCASES: Showcase[] = [
       "Works on 10-K, 10-Q, and 8-K filings",
     ],
     video: {
-      src: "/videos/filings-research.mp4#t=22.6",
+      src: "/videos/filings-research.mp4#t=10",
       kind: "video",
-      alt: "Filings Research walkthrough",
+      alt: "Asking about the risk factors in Apple’s 10-K and scrolling to the answer and its citations",
       poster: "/posters/filings-research.webp",
     },
     reverse: false,
@@ -44,9 +45,9 @@ const SHOWCASES: Showcase[] = [
       "Multi-currency support",
     ],
     video: {
-      src: "/videos/paper-trading.mp4#t=41.6",
+      src: "/videos/paper-trading.mp4#t=6.6",
       kind: "video",
-      alt: "Paper Trading walkthrough",
+      alt: "Buying 12 shares of AAPL at the live price on the Trade screen",
       poster: "/posters/paper-trading.webp",
     },
     reverse: true,
@@ -62,9 +63,9 @@ const SHOWCASES: Showcase[] = [
       "Refuses when it doesn’t have enough data",
     ],
     video: {
-      src: "/videos/ai-coach.mp4#t=5",
+      src: "/videos/ai-coach.mp4#t=3.5",
       kind: "video",
-      alt: "AI Coach walkthrough",
+      alt: "The AI Coach moving from its overview to the patterns it found and its tips",
       poster: "/posters/ai-coach.webp",
     },
     reverse: false,
@@ -80,9 +81,9 @@ const SHOWCASES: Showcase[] = [
       "Save and iterate on strategies",
     ],
     video: {
-      src: "/videos/backtesting.mp4#t=45.5",
+      src: "/videos/backtesting.mp4#t=12.1",
       kind: "video",
-      alt: "Backtesting walkthrough",
+      alt: "Running the Triple EMA Trend template on META for 2022 to 2023 and reading the results",
       poster: "/posters/backtesting.webp",
     },
     reverse: true,

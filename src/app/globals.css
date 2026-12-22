@@ -1,6 +1,6 @@
 /* Hallmark · shape: Bento Grid (draw 78b3e7) · genre: modern-minimal · theme: brand · redesign: full
  * paper: oklch(14.5% 0.005 286) · accent: oklch(68.4% 0.212 40.6) · display: Instrument Serif · body: Inter · hero: Banner · nav: edge-aligned, swapped from the dealt masthead; its waitlist link fills once the hero's button scrolls away · footer: index rows (wordmark and blurb, three labelled link rows, the legal line) under the closing statement · signature: the real app in every frame, four recordings in one pinned player
- * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · job: sign up · imagery: screenshots 11 (frames of the owner's recordings, ffmpeg) · v2.0.0 */
+ * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · job: sign up · imagery: the launch film, 4 recordings and 6 stills captured from the current app at 2x (sample accounts, puppeteer) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V5 · weakest: S, dark paper with a serif and an orange signal could front any fintech; every picture is now a frame of this app and each tile head repeats the serif title inside its own frame */
 /* Hallmark · waive 39b · qa__btn rows are 76px · each FAQ question is a full-width disclosure row set in the 26px serif; the whole row is the hit area, not a call-to-action button */
 /* Hallmark · dismissed 28a · the first img in Features.tsx is the bento lead tile, about 1,300px down at 1440; the first-screen picture is the film poster, preloaded in layout.tsx */
@@ -20,6 +20,7 @@
 /* Hallmark · reworded "Free, private, and yours forever." to "Private, open, and yours forever." · the owner added paid plans, so the free claim no longer holds */
 /* Hallmark · dismissed 77 · /pricing is the waitlist form itself (plan picker, details, summary), a single-job page rather than a landing page, so it carries one section */
 /* Hallmark · replaced final_draft.mp4 with launch.mp4 · the owner's 21-second launch film plays from its first frame under the hero; its poster is the film's carousel of app screens */
+/* Hallmark · recaptured the four showcase recordings, their posters and the six tile stills from the current app at 2x with sample accounts · the old Screen Studio clips showed the earlier UI on a desktop wallpaper with auto-zoom blur, a real account's details, and demo prices from 2024 */
 /*! Hallmark (kept in the built CSS for the render check) · hero: Banner · posture: restrained · job: sign up */
 @import "tailwindcss";
 @import "./tokens.css";
